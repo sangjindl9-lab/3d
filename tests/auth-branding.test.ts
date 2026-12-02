@@ -4,11 +4,11 @@ import { normalizeBranding } from "@/lib/branding";
 
 describe("인증 · 비밀번호", () => {
   it("scrypt 해시를 저장하고 검증한다", () => {
-    const hash = hashPassword("Eum3d!2026");
+    const hash = hashPassword("Sample#Pass2026");
     expect(hash.startsWith("scrypt$")).toBe(true);
-    expect(verifyPassword("Eum3d!2026", hash)).toBe(true);
+    expect(verifyPassword("Sample#Pass2026", hash)).toBe(true);
     expect(verifyPassword("wrong", hash)).toBe(false);
-    expect(verifyPassword("Eum3d!2026", "plain")).toBe(false);
+    expect(verifyPassword("Sample#Pass2026", "plain")).toBe(false);
   });
 
   it("세션 토큰은 매번 다르고 해시가 일정하다", () => {

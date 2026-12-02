@@ -53,11 +53,6 @@ export default function LoginForm() {
           데모 쇼룸 둘러보기 →
         </Link>
       </div>
-      <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3 text-[11px] leading-relaxed text-slate-500">
-        <p className="font-semibold text-slate-400">데모 계정</p>
-        <p className="mono mt-1">admin@eum3d.kr / Eum3d!2026</p>
-        <p className="mono">ss@eum3d.kr / SsPower!2026 (고객사 관리자)</p>
-      </div>
     </form>
   );
 }

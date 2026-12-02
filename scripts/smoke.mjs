@@ -92,7 +92,7 @@ try {
   const unlock = await req("/api/share/panel-demo/unlock", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ password: "eum2026" }),
+    body: JSON.stringify({ password: process.env.SEED_SHARE_PASSWORD }),
   });
   check("공유 비밀번호 해제", unlock.status === 200, `HTTP ${unlock.status}`);
   const panelShared = await req("/share/panel-demo");
@@ -103,7 +103,7 @@ try {
   const login = await req("/api/auth/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: "admin@eum3d.kr", password: "Eum3d!2026" }),
+    body: JSON.stringify({ email: "admin@eum3d.kr", password: process.env.SEED_PASSWORD }),
   });
   check("관리자 로그인", login.status === 200 && Boolean(cookie), `HTTP ${login.status}`);
 

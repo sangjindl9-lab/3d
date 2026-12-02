@@ -54,13 +54,15 @@ npm run smoke             # 실제 서버 기동 후 페이지/API·이미지/PD
 
 ## 3. 데모 계정
 
-| 역할 | 이메일 | 비밀번호 |
-| --- | --- | --- |
-| 시스템 관리자 (ADMIN) | `admin@eum3d.kr` | `Eum3d!2026` |
-| 고객사 관리자 (에스에스전력) | `ss@eum3d.kr` | `SsPower!2026` |
-| 고객사 관리자 (한빛정밀금형) | `hb@eum3d.kr` | `Hanbit!2026` |
-| 일반 사용자 (에스에스전력) | `user@eum3d.kr` | `User!2026` |
-| 만료 라이선스 예시 | `expired@eum3d.kr` | `Expired!2026` |
+비밀번호는 소스에 없습니다. `SEED_PASSWORD`(계정)·`SEED_SHARE_PASSWORD`(분전반 공유 링크) 환경변수로 정하거나, 비워 두면 시드 실행 때 무작위로 만들어 **한 번만** 출력합니다.
+
+| 역할 | 이메일 |
+| --- | --- |
+| 시스템 관리자 (ADMIN) | `admin@eum3d.kr` |
+| 고객사 관리자 (에스에스전력) | `ss@eum3d.kr` |
+| 고객사 관리자 (한빛정밀금형) | `hb@eum3d.kr` |
+| 일반 사용자 (에스에스전력) | `user@eum3d.kr` |
+| 만료 라이선스 예시 | `expired@eum3d.kr` |
 
 ### 공개 데모 쇼룸 (로그인 불필요)
 
@@ -68,7 +70,7 @@ npm run smoke             # 실제 서버 기동 후 페이지/API·이미지/PD
 | --- | --- | --- |
 | 사출금형 개폐 | `/share/mold-demo` | 금형 개폐 시퀀스, 22개 부품 |
 | 기어 감속기 | `/share/gearbox-demo` | 기계 작동 애니메이션 |
-| 전기 분전반 | `/share/panel-demo` | **비밀번호 `eum2026`**, X-Ray |
+| 전기 분전반 | `/share/panel-demo` | **비밀번호 보호**(`SEED_SHARE_PASSWORD`), X-Ray |
 | 플랜트 배관 | `/share/plant-demo` | 30일 만료 설정 예시 |
 | 2D 도면 AI 시각화 | `/share/drawing-demo` | 참고용 AI 3D (DXF 파싱) |
 

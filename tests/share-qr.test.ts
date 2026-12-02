@@ -43,7 +43,7 @@ describe("공유 링크 · QR API", () => {
 
   it("비밀번호·만료일을 설정하고 만료 링크를 구분한다", async () => {
     const { project, actor } = await readyProject();
-    const result = await createShareLink({ projectId: project.id, actor, password: "eum2026", days: 7 });
+    const result = await createShareLink({ projectId: project.id, actor, password: "share-test-pw", days: 7 });
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.hasPassword).toBe(true);
@@ -118,7 +118,7 @@ describe("공유 링크 · QR API", () => {
 
   it("비밀번호 잠금 해제 API 가 올바르게 동작한다", async () => {
     const { project, actor } = await readyProject();
-    const share = await createShareLink({ projectId: project.id, actor, password: "eum2026" });
+    const share = await createShareLink({ projectId: project.id, actor, password: "share-test-pw" });
     if (!share.ok) throw new Error("share failed");
     const wrong = await unlockPOST(
       new Request(`http://localhost:3000/api/share/${share.slug}/unlock`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: "nope" }) }),
@@ -127,7 +127,7 @@ describe("공유 링크 · QR API", () => {
     expect(wrong.status).toBe(401);
 
     const ok = await unlockPOST(
-      new Request(`http://localhost:3000/api/share/${share.slug}/unlock`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: "eum2026" }) }),
+      new Request(`http://localhost:3000/api/share/${share.slug}/unlock`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: "share-test-pw" }) }),
       { params: Promise.resolve({ slug: share.slug }) },
     );
     expect(ok.status).toBe(200);

@@ -1,5 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { randomBytes } from "node:crypto";
 import { PrismaClient } from "@prisma/client";
 import { allDemoModels, demoModelStats, encodeDemoGlb, sampleFiles, type DemoModel } from "./seed-models";
 import { buildDefaultSequences } from "../src/lib/sequences";
@@ -294,28 +295,31 @@ async function main(): Promise<void> {
     },
   });
 
-  const adminPassword = hashPassword("Eum3d!2026");
+  // 소스에 고정 비밀번호를 두지 않음: SEED_PASSWORD 환경변수, 없으면 무작위 생성 후 한 번만 출력
+  const seedPassword = process.env.SEED_PASSWORD || randomBytes(12).toString("base64url");
+  const sharePassword = process.env.SEED_SHARE_PASSWORD || randomBytes(6).toString("base64url");
+  const adminPassword = hashPassword(seedPassword);
   const admin = await prisma.user.create({
     data: { email: "admin@eum3d.kr", passwordHash: adminPassword, name: "이음 관리자", role: "ADMIN" },
   });
   const ssAdmin = await prisma.user.create({
-    data: { email: "ss@eum3d.kr", passwordHash: hashPassword("SsPower!2026"), name: "에스에스전력 담당자", role: "CLIENT_ADMIN", clientId: ssClient.id },
+    data: { email: "ss@eum3d.kr", passwordHash: hashPassword(seedPassword), name: "에스에스전력 담당자", role: "CLIENT_ADMIN", clientId: ssClient.id },
   });
   const hbAdmin = await prisma.user.create({
-    data: { email: "hb@eum3d.kr", passwordHash: hashPassword("Hanbit!2026"), name: "한빛정밀금형 담당자", role: "CLIENT_ADMIN", clientId: hbClient.id },
+    data: { email: "hb@eum3d.kr", passwordHash: hashPassword(seedPassword), name: "한빛정밀금형 담당자", role: "CLIENT_ADMIN", clientId: hbClient.id },
   });
   await prisma.user.create({
-    data: { email: "user@eum3d.kr", passwordHash: hashPassword("User!2026"), name: "에스에스전력 영업팀", role: "USER", clientId: ssClient.id },
+    data: { email: "user@eum3d.kr", passwordHash: hashPassword(seedPassword), name: "에스에스전력 영업팀", role: "USER", clientId: ssClient.id },
   });
   await prisma.user.create({
-    data: { email: "expired@eum3d.kr", passwordHash: hashPassword("Expired!2026"), name: "대한산업기계 담당자", role: "CLIENT_ADMIN", clientId: expiredClient.id },
+    data: { email: "expired@eum3d.kr", passwordHash: hashPassword(seedPassword), name: "대한산업기계 담당자", role: "CLIENT_ADMIN", clientId: expiredClient.id },
   });
 
   const models = allDemoModels();
   const plan: { model: DemoModel; clientId: string; ownerId: string; slug: string; password?: string; days?: number }[] = [
     { model: models[0], clientId: hbClient.id, ownerId: hbAdmin.id, slug: "mold-demo" },
     { model: models[1], clientId: ssClient.id, ownerId: ssAdmin.id, slug: "gearbox-demo" },
-    { model: models[2], clientId: ssClient.id, ownerId: ssAdmin.id, slug: "panel-demo", password: "eum2026" },
+    { model: models[2], clientId: ssClient.id, ownerId: ssAdmin.id, slug: "panel-demo", password: sharePassword },
     { model: models[3], clientId: ssClient.id, ownerId: ssAdmin.id, slug: "plant-demo", days: 30 },
     { model: models[4], clientId: hbClient.id, ownerId: hbAdmin.id, slug: "drawing-demo" },
   ];
@@ -343,10 +347,9 @@ async function main(): Promise<void> {
   });
 
   console.log("\n▶ 시드 완료");
-  console.log("  관리자: admin@eum3d.kr / Eum3d!2026");
-  console.log("  고객사 관리자: ss@eum3d.kr / SsPower!2026, hb@eum3d.kr / Hanbit!2026");
-  console.log("  일반 사용자: user@eum3d.kr / User!2026");
-  console.log("  공유 데모: /share/mold-demo, /share/gearbox-demo, /share/panel-demo (비밀번호 eum2026), /share/plant-demo, /share/drawing-demo");
+  console.log("  계정: admin@eum3d.kr, ss@eum3d.kr, hb@eum3d.kr, user@eum3d.kr, expired@eum3d.kr");
+  console.log(`  비밀번호: ${process.env.SEED_PASSWORD ? "SEED_PASSWORD 환경변수 값" : `${seedPassword} (무작위 생성 — 이번 한 번만 표시)`}`);
+  console.log(`  공유 데모: /share/mold-demo, /share/gearbox-demo, /share/panel-demo (비밀번호 ${sharePassword}), /share/plant-demo, /share/drawing-demo`);
 }
 
 main()
